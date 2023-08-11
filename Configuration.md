@@ -51,12 +51,13 @@ Configuration class for managing batch emitting rules.
 
 Settings for formatting log messages.
 
-| Property                | Type   | Description                                                   |
-|-------------------------|--------|---------------------------------------------------------------|
-| UseEmoji                | bool   | Indicates whether to use emojis in the output.                |
-| ReadableApplicationName | string | User-friendly name of the application.                        |
-| IncludeException        | bool   | Indicates whether to include exception details in the output. |
-| IncludeProperties       | bool   | Indicates whether to include property details in the output.  |
+| Property                | Type          | Description                                                                                     |
+|-------------------------|---------------|-------------------------------------------------------------------------------------------------|
+| UseEmoji                | bool          | Indicates whether to use emojis in the output.                                                  |
+| ReadableApplicationName | string        | User-friendly name of the application.                                                          |
+| IncludeException        | bool          | Indicates whether to include exception details in the output.                                   |
+| IncludeProperties       | bool          | Indicates whether to include property details in the output.                                    |
+| TimeZone                | TimeZoneInfo? | Indicates which time zone to use in the output timestamp. If null, server time will be used.    |
 
 <a name="logsfiltersconfiguration"></a>
 ## LogsFiltersConfiguration
@@ -100,7 +101,8 @@ var logger = new LoggerConfiguration()
             UseEmoji = true,
             ReadableApplicationName = "MyTestApp",
             IncludeException = true,
-            IncludeProperties = true
+            IncludeProperties = true,
+            TimeZone = TimeZoneInfo.Utc
         };
         config.BatchEmittingRulesConfiguration = new BatchEmittingRulesConfiguration
         {
