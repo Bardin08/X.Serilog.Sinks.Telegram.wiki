@@ -88,7 +88,7 @@ Contains the default configuration values for the Telegram Sink.
 
 Here is an example of how to configure the Telegram Sink using an extension method on the LoggerConfiguration class:
 
-```csharp
+```C#
 var logger = new LoggerConfiguration()
     .Telegram(config =>
     {
