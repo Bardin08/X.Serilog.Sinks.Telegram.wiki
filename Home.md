@@ -29,33 +29,12 @@ To begin using the X.Serilog.Sinks.Telegram sink, follow these steps:
 2. **Configure the Sink**: Set up the Telegram sink with the appropriate settings in your application's configuration. Here's an example configuration in C#:
 
 ```c#
-var logger = new LoggerConfiguration()
-    .Telegram(config =>
-    {
-        config.Token = "your_telegram_bot_token";
-        config.ChatId = "your_chat_id";
-        config.BatchPostingLimit = 10;
-        config.Mode = LoggingMode.Logs;
-        config.FormatterConfiguration = new FormatterConfiguration
-        {
-            UseEmoji = true,
-            ReadableApplicationName = "MyTestApp",
-            IncludeException = true,
-            IncludeProperties = true
-        };
-        config.BatchEmittingRulesConfiguration = new BatchEmittingRulesConfiguration
-        {
-            // Batch Emitting rules configuration here...
-        };
-        config.LogFiltersConfiguration = new LogsFiltersConfiguration
-        {
-            ApplyLogFilters = true,
-            FiltersOperator = LogFiltersOperator.Or,
-            Filters = new List<IFilter> {
-                // Your filters here...
-            }
-        };
-    }, null, LogEventLevel.Debug)
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.TelegramCore(
+        token: botToken,
+        chatId: loggingChatId,
+        logLevel: LogEventLevel.Verbose)
+    .WriteTo.Console()
     .CreateLogger();
 ```
 
@@ -67,15 +46,12 @@ For more detailed configuration options, please look at the [Configuration Wiki]
 Here's an example of how a log message might appear in your Telegram channel:
 
 ```
-ℹ️ [8/9/2023 6:59:05 PM] WebApp Example
+❗️Error [YourApp] [2024-02-17 14:40:00 UTC]
 
-Message: Application started—Press Ctrl+C to shut down.
+Message: Message, "c5d700add5ec4384806a07027a3a4290"
+
 Properties: 
-{
-  "SourceContext": {
-    "Value": "Microsoft.Hosting.Lifetime"
-  }
-}
+Param_1: "c5d700add5ec4384806a07027a3a4290"
 ```
 
 ## License
