@@ -49,7 +49,7 @@ public class CustomRule : IRule, IExecutionHook
 
 To configure execution rules, users must use the BatchEmittingRulesConfiguration. More details about BatchEmittingRulesConfiguration can be found [here](https://github.com/Bardin08/X.Serilog.Sinks.Telegram/wiki/Configuration#batchemittingrulesconfiguration). Note that these rules work as `OR` conditions, and now this behavior a can't be configured. If you think this must be configurable, please create an issue (feature request), and I will work on it in the next release.
 
-Example
+### Example
 Here is an example demonstrating how to implement a custom rule with an execution hook and register it through the configuration:
 
 ```C#
