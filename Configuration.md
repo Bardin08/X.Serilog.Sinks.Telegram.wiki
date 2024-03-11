@@ -72,7 +72,7 @@ Configuration class for applying log filters.
 <a name="logquerybuilder"></a>
 ## LogQueryBuilder
 
-Fluent API-based filter builder. This allows to configure log filtering based on the convenient API.
+Fluent API-based filter builder. This allows for configuration of log filtering based on the convenient API.
 
 <a name="telegramsinkdefaults"></a>
 ## TelegramSinkDefaults
@@ -82,57 +82,58 @@ Contains the default configuration values for the Telegram Sink.
 <a name="usage-examples"></a>
 ## Usage Examples
 
-You can configure Telegram sink with 2 methods. For quickstart, you can use the `TelegramCore` method. Also, you can use the `Telegram` method for advanced configuration.
+You can configure Telegram sink using 2 methods. For quickstart, you can use the `TelegramCore` method. For advanced configuration, you can use the `Telegram` method.
 
-For a quickstart you can use the `TelegramCore` method
+For a quick start, you can use the `TelegramCore` method
 ```cs
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.TelegramCore(
-        token: botToken,
-        chatId: loggingChatId,
-        logLevel: LogEventLevel.Verbose)
-    .WriteTo.Console()
-    .CreateLogger();
+    Log.Logger = new LoggerConfiguration()
+        .WriteTo.TelegramCore(
+            token: token,
+            chatId: tgChatId,
+            logLevel: LogEventLevel.Verbose)
+        .CreateLogger();
 ```
 
 Here is an example of how to configure the Telegram Sink using advanced configuration, an extension method on the LoggerConfiguration class:
 
 ```C#
-var logger = new LoggerConfiguration()
-    .Telegram(config =>
-    {
-        config.Token = "your_telegram_bot_token";
-        config.ChatId = "your_chat_id";
-        config.BatchPostingLimit = 10;
-        config.Mode = LoggingMode.Logs;
-        config.FormatterConfiguration = new FormatterConfiguration
+    Log.Logger = new LoggerConfiguration()
+        .WriteTo.Telegram(config =>
         {
-            UseEmoji = true,
-            ReadableApplicationName = "MyTestApp",
-            IncludeException = true,
-            IncludeProperties = true,
-            TimeZone = TimeZoneInfo.Utc
-        };
-        config.BatchEmittingRulesConfiguration = new BatchEmittingRulesConfiguration
-        {
-            // Batch Emitting rules configuration here...
-        };
-        config.LogFiltersConfiguration = new LogsFiltersConfiguration
-        {
-            ApplyLogFilters = true,
-            FiltersOperator = LogFiltersOperator.Or,
-            Filters = new List<IFilter> {
-                // Your filters here...
-            }
-        };
-    }, null, LogEventLevel.Debug)
-    .CreateLogger();
+            config.Token = token;
+            config.ChatId = tgChatId;
 
-logger.Information("This is a test log message");
+            config.Mode = LoggingMode.Logs;
+
+            config.BatchPostingLimit = TelegramSinkDefaults.BatchPostingLimit;
+            config.BatchEmittingRulesConfiguration = new BatchEmittingRulesConfiguration
+            {
+                RuleCheckPeriod = TimeSpan.FromSeconds(30), // Check batch emitting rules each 30 seconds
+                BatchProcessingRules = new List<IRule>()
+                {
+                    new BatchSizeRule(config.LogsAccessor, 5), // emit batch when logs queue length
+                                                              // equals or greater than 5
+                    new OncePerTimeRule(TimeSpan.FromMinutes(5)) // emit batch each 5 minutes
+                }.ToImmutableList()
+            };
+            config.FormatterConfiguration = new FormatterConfiguration
+            {
+                UseEmoji = true,
+                ReadableApplicationName = "MyTestApp",
+                IncludeException = true,
+                IncludeProperties = true,
+                TimeZone = TimeZoneInfo.Utc
+            };
+            config.LogFiltersConfiguration = new LogsFiltersConfiguration
+            {
+                ApplyLogFilters = false,
+            };
+        }, null!, LogEventLevel.Debug)
+        .CreateLogger();
 ```
 
 This code configures the TelegramSinkConfiguration instance through a delegate and an extension method. This
-provides a more fluent API and makes the configuration step more clear and straightforward. You would add further
+provides a more fluent API and makes the configuration step more transparent and straightforward. You would add further
 sinks and then create the logger from your loggerConfiguration.
 
 In this example, `new MyCustomMessageFormatter()` is used for message formatting. You should replace 
