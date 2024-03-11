@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The X.Serilog.Sinks.Telegram is a custom sink for [Serilog](https://serilog.net/), enabling you to send log events to a Telegram channel. This sink utilizes the Telegram Bot API to post log messages as messages in a specified Telegram channel, allowing you to monitor application logs in real time using your Telegram account conveniently.
+The X.Serilog.Sinks.Telegram is a custom sink for [Serilog](https://serilog.net/), enabling you to send log events to a Telegram channel. This sink utilizes the Telegram Bot API to post log messages as messages in a specified Telegram channel, allowing you to monitor application logs in real-time using your Telegram account conveniently.
 
 ## Features Overview
 
@@ -31,10 +31,9 @@ To begin using the X.Serilog.Sinks.Telegram sink, follow these steps:
 ```c#
 Log.Logger = new LoggerConfiguration()
     .WriteTo.TelegramCore(
-        token: botToken,
-        chatId: loggingChatId,
+        token: token,
+        chatId: tgChatId,
         logLevel: LogEventLevel.Verbose)
-    .WriteTo.Console()
     .CreateLogger();
 ```
 
