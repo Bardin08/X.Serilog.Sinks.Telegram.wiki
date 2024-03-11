@@ -28,10 +28,16 @@ This is the primary configuration class which contains settings required for the
 | BatchEmittingRulesConfiguration | BatchEmittingRulesConfiguration | Configuration for rules on emitting batches.              |
 | LogFiltersConfiguration         | LogsFiltersConfiguration        | Configuration for filtering logs.                         |
 
+### Configuration validating rules:
+1. `Token` and `ChatId` are mandatory, not empty, null or whitespace.
+2. `BatchPostingLimit` is equal to or greater than 0. <br>
+_Note: if it's 0, every log will be sent to the telegram if it passes filtering and log-level checks. Remember that it's better to avoid `batchPostingLimit = 0` for performance reasons`_.
+3. `FormatterConfiguration` is not null.
+
 <a name="loggingmode"></a>
 ## LoggingMode
 
-An enumeration that allows choosing between two ways of logging.
+An enum that allows for the choice between two log representations.
 
 A. Logs: Log messages will be published to the specified Telegram channel.<br/>
 B. AggregatedNotifications: Messages will contain info about all notifications received during a batch period or batch limit.
@@ -72,7 +78,7 @@ Configuration class for applying log filters.
 <a name="logquerybuilder"></a>
 ## LogQueryBuilder
 
-Fluent API-based filter builder. This allows for configuration of log filtering based on the convenient API.
+Fluent API-based filter builder. This allows for the configuration of log filtering based on the convenient API.
 
 <a name="telegramsinkdefaults"></a>
 ## TelegramSinkDefaults
@@ -94,7 +100,7 @@ For a quick start, you can use the `TelegramCore` method
         .CreateLogger();
 ```
 
-Here is an example of how to configure the Telegram Sink using advanced configuration, an extension method on the LoggerConfiguration class:
+Here is an example of how to configure the Telegram Sink using advanced configuration:
 
 ```C#
     Log.Logger = new LoggerConfiguration()
@@ -135,10 +141,6 @@ Here is an example of how to configure the Telegram Sink using advanced configur
 This code configures the TelegramSinkConfiguration instance through a delegate and an extension method. This
 provides a more fluent API and makes the configuration step more transparent and straightforward. You would add further
 sinks and then create the logger from your loggerConfiguration.
-
-In this example, `new MyCustomMessageFormatter()` is used for message formatting. You should replace 
-`MyCustomMessageFormatter` with your actual implementation of the `IMessageFormatte`r or leave it `null` to use one of the 
-default one. 
 
 Also, add your own batch emitting rules and filters per your requirements.
 Replace `your_telegram_bot_token` and `your_chat_id` with your Telegram bot token and chat ID.
