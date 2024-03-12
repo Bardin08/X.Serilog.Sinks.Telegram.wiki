@@ -60,3 +60,29 @@ var config = new LogsFiltersConfiguration
 ```
 
 In this example, the `LogsFiltersConfiguration` is set up to apply filters that include log entries containing the substring "error" in their message, but not from a user named "admin", or with a log level within the range from `Warning` to `Fatal`.
+
+
+## Troubleshooting:
+
+To check the filter locally without running the complete logger, you can use the following code:
+
+```CSharp
+
+var filteringPredicate = LogQueryBuilder.Create()
+    .Exception.NotContains("ExampleException") as IFilterExecutor;
+
+var log = new LogEvent(
+    timestamp: DateTimeOffset.Now,
+    level: LogEventLevel.Fatal,
+    exception: GetTestException(),
+    messageTemplate: new MessageTemplate([]),
+    properties: []
+);
+
+Console.WriteLine("Exception pass the filter: {0}", filteringPredicate!.Evaluate(log));
+return;
+
+Exception GetTestException()
+    => new("ExampleException!: " +
+           "This is a test exception to evaluate filter behavior");
+```
